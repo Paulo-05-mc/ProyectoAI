@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: ai-service
+  profiles:
+    default: dev
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/ai_service}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASS:postgres}
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+
+security:
+  jwt:
+    enabled: false
+
+server:
+  port: 8081
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
